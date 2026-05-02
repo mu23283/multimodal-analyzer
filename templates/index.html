@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 多模态内容分析工具</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🔮</span>
+                    <h1>多模态内容分析工具</h1>
+                </div>
+                <p class="subtitle">上传图片、视频或音频，AI 为你智能分析</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>拖拽文件到此处，或点击上传</h3>
+                    <p class="upload-hint">支持图片 (jpg/png/gif/webp)、视频 (mp4/mov)、音频 (mp3/wav/m4a)</p>
+                    <p class="upload-limit">单文件最大 50MB</p>
+                    <input type="file" id="fileInput" accept="image/*,video/*,audio/*" hidden>
+                </div>
+
+                <!-- File Preview -->
+                <div class="file-preview" id="filePreview" style="display:none">
+                    <div class="preview-media" id="previewMedia"></div>
+                    <div class="file-info">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                        <button class="btn-remove" id="btnRemove" title="移除文件">✕</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Options -->
+            <section class="options-section" id="optionsSection" style="display:none">
+                <h2>分析选项</h2>
+                <div class="options-grid" id="optionsGrid">
+                    <!-- Dynamic options will be inserted here -->
+                </div>
+                <div class="custom-prompt">
+                    <label for="customPrompt">自定义分析指令（可选）</label>
+                    <input type="text" id="customPrompt" placeholder="例如：提取图中所有文字并保持排版结构">
+                </div>
+                <button class="btn-analyze" id="btnAnalyze">
+                    <span class="btn-text">🚀 开始分析</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span> 分析中...
+                    </span>
+                </button>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section" id="resultSection" style="display:none">
+                <div class="result-header">
+                    <h2>📊 分析结果</h2>
+                    <div class="result-actions">
+                        <button class="btn-action" id="btnCopy" title="复制结果">📋 复制</button>
+                        <button class="btn-action" id="btnExport" title="导出 Markdown">📥 导出</button>
+                        <button class="btn-action" id="btnNew" title="分析新文件">🔄 新分析</button>
+                    </div>
+                </div>
+                <div class="result-content" id="resultContent"></div>
+                <div class="result-meta" id="resultMeta"></div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section" id="historySection">
+                <div class="history-header">
+                    <h2>📁 分析历史</h2>
+                    <button class="btn-action" id="btnClearHistory">清空</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">暂无分析记录</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by AI · Built with ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
